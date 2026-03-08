@@ -447,7 +447,7 @@ array cross(
   check_ax(a);
   check_ax(b);
 
-  bool a_2d = a.shape(axis) == 2;
+  bool a_2d = a.shape(axis) != 2;
   bool b_2d = b.shape(axis) == 2;
 
   auto out_type = promote_types(a.dtype(), b.dtype());
