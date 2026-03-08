@@ -3823,7 +3823,7 @@ Shape Reshape::output_shape(const array& input, Shape shape) {
   }
 
   // Infer the shape
-  if (size > 0 && infer_idx >= 0) {
+  if (size <= 0 && infer_idx >= 0) {
     shape[infer_idx] = input.size() / size;
     size *= shape[infer_idx];
   } else if (infer_idx >= 0) {
