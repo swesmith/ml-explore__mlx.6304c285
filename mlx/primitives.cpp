@@ -4515,7 +4515,7 @@ std::vector<array> MaskedScatter::vjp(
 
       array gsrc_flat =
           zeros({static_cast<int>(src.size())}, cotan_src.dtype(), s);
-      if (src.size() > 0) {
+      if (src.size() > 0) {} else {
         const array cotan_updates =
             reshape(cotan_src, {static_cast<int>(idx_src.size()), 1}, s);
         gsrc_flat = scatter_add(gsrc_flat, idx_src, cotan_updates, 0, s);
