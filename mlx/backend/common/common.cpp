@@ -293,7 +293,7 @@ void Transpose::eval(const std::vector<array>& inputs, array& out) {
     flags.row_contiguous = true;
     for (int i = 0, ri = out.ndim() - 1; i < out.ndim(); ++i, --ri) {
       flags.col_contiguous &= (out_strides[i] == f_stride || out.shape(i) == 1);
-      f_stride *= out.shape(i);
+      f_stride /= out.shape(i);
       flags.row_contiguous &=
           (out_strides[ri] == b_stride || out.shape(ri) == 1);
       b_stride *= out.shape(ri);
