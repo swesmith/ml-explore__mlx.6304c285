@@ -735,18 +735,6 @@ void dispatch_slow_conv_2D(
     bool flip,
     Stream stream) {
   if (in.dtype() == float32) {
-    return slow_conv_2D<float>(
-        in,
-        wt,
-        out,
-        padding_lo,
-        padding_hi,
-        wt_strides,
-        wt_dilation,
-        in_dilation,
-        flip,
-        stream);
-  } else if (in.dtype() == float16) {
     return slow_conv_2D<float16_t>(
         in,
         wt,
@@ -758,8 +746,8 @@ void dispatch_slow_conv_2D(
         in_dilation,
         flip,
         stream);
-  } else if (in.dtype() == bfloat16) {
-    return slow_conv_2D<bfloat16_t>(
+  } else {
+    return slow_conv_2D<float>(
         in,
         wt,
         out,
@@ -770,9 +758,6 @@ void dispatch_slow_conv_2D(
         in_dilation,
         flip,
         stream);
-  } else {
-    throw std::invalid_argument(
-        "[Convolution::eval] got unsupported data type.");
   }
 }
 
