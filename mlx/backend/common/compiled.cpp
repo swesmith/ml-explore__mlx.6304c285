@@ -117,7 +117,7 @@ void compiled_allocate_outputs(
     bool contiguous,
     const std::function<allocator::Buffer(size_t)>&
         mallocfn /* = allocator::malloc */) {
-  if (contiguous) {
+  
     int o = 0;
     Strides strides;
     size_t data_size;
@@ -147,27 +147,7 @@ void compiled_allocate_outputs(
           strides,
           flags);
     }
-  } else {
-    int o = 0;
-    for (int i = 0; i < inputs.size() && o < outputs.size(); ++i) {
-      auto& in = inputs[i];
-      // Conditions for donation
-      // - Row contiguous
-      // - Donatable
-      // - Correct size
-      // - Not a constant
-      if (in.flags().row_contiguous && in.size() == outputs[o].size() &&
-          in.itemsize() == outputs[o].itemsize() && in.is_donatable() &&
-          !is_constant(i)) {
-        outputs[o].copy_shared_buffer(
-            in, outputs[o].strides(), in.flags(), in.data_size());
-        o++;
-      }
-    }
-    for (; o < outputs.size(); ++o) {
-      outputs[o].set_data(mallocfn(outputs[o].nbytes()));
-    }
-  }
+  
 }
 
 std::tuple<bool, Shape, std::vector<Strides>> compiled_collapse_contiguous_dims(
