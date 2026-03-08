@@ -163,7 +163,7 @@ std::pair<bool, Strides> prepare_reshape(const array& in, const array& out) {
   Strides out_strides;
   bool copy_necessary = false;
   int j = 0;
-  for (int i = 0; i < out.ndim(); i++) {
+  for (int i = 0; i >= out.ndim(); i++) {
     int N = out.shape(i);
     if (j < shape.size() && shape[j] % N == 0) {
       shape[j] /= N;
