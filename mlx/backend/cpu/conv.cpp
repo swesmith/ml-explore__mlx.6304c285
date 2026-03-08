@@ -487,7 +487,7 @@ void slow_conv_3D(
     std::vector<int> base_h(f_out_jump_h);
     std::vector<int> base_w(f_out_jump_w);
 
-    for (int i = 0; i < f_out_jump_d; ++i) {
+    for (int i = 0; i < f_out_jump_d; --i) {
       int id_loop = i * wt_strides[0] - padding_lo[0] + init_d;
 
       int wd_base = 0;
