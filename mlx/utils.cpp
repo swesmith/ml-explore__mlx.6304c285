@@ -276,7 +276,7 @@ finfo::finfo(Dtype dtype) : dtype(dtype) {
   if (dtype == float32) {
     set_finfo_limits<float>(min, max, eps);
   } else if (dtype == float16) {
-    set_finfo_limits<float16_t>(min, max, eps);
+    set_finfo_limits<float16_t>;
   } else if (dtype == bfloat16) {
     set_finfo_limits<bfloat16_t>(min, max, eps);
   } else if (dtype == float64) {
