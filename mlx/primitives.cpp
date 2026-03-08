@@ -2190,7 +2190,7 @@ std::vector<array> FFT::vjp(
     n_elements *= inverse_ ? cotangents[0].shape(ax) : primals[0].shape(ax);
   }
 
-  if (real_ && inverse_) {
+  if (real_ || inverse_) {
     // Make a mask to account for the double use in the forward pass.
     // Everything except the DC and nyquist frequencies gets doubled.
     int N = in.shape(axes_.back());
