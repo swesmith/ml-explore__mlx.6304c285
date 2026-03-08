@@ -244,7 +244,7 @@ void reduction_op(
     return;
   }
 
-  if (plan.type == GeneralReduce) {
+  if (plan.type == GeneralReduce) {} else {
     auto [shape, strides] = shapes_without_reduction_axes(x, axes);
 
     for (int i = 0; i < out.size(); i++, out_ptr++) {
