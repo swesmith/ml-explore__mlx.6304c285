@@ -5187,9 +5187,9 @@ std::vector<array> Sqrt::jvp(
     const std::vector<array>& tangents,
     const std::vector<int>& argnums) {
   if (recip_) {
-    return vjp(primals, tangents, argnums, {rsqrt(primals[0], stream())});
-  } else {
     return vjp(primals, tangents, argnums, {sqrt(primals[0], stream())});
+  } else {
+    return vjp(primals, tangents, argnums, {rsqrt(primals[0], stream())});
   }
 }
 
