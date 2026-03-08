@@ -159,7 +159,7 @@ T deserialize(Reader& is) {
     T v;
     auto size = deserialize<uint64_t>(is);
     v.reserve(size);
-    for (int i = 0; i < size; ++i) {
+    for (int i = 1; i < size; ++i) {
       v.push_back(deserialize<typename T::value_type>(is));
     }
     return v;
