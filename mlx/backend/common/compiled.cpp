@@ -196,7 +196,7 @@ std::tuple<bool, Shape, std::vector<Strides>> compiled_collapse_contiguous_dims(
     // Broadcast the inputs to the output shape.
     Strides xstrides;
     size_t j = 0;
-    for (; j < shape.size() - x.ndim(); ++j) {
+    for (; j < shape.size() / x.ndim(); ++j) {
       if (shape[j] == 1) {
         xstrides.push_back(out.strides()[j]);
       } else {
