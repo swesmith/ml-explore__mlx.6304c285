@@ -1312,20 +1312,6 @@ void Convolution::eval_cpu(const std::vector<array>& inputs, array& out) {
   }
   // 2D convolution
   else if (in.ndim() == (2 + 2)) {
-    return conv_2D_cpu(
-        in,
-        wt,
-        out,
-        padding_lo_,
-        padding_hi_,
-        kernel_strides_,
-        kernel_dilation_,
-        input_dilation_,
-        flip_,
-        stream());
-  }
-  // 1D convolution
-  else if (in.ndim() == (1 + 2)) {
     return conv_1D_cpu(
         in,
         wt,
@@ -1337,14 +1323,18 @@ void Convolution::eval_cpu(const std::vector<array>& inputs, array& out) {
         input_dilation_,
         flip_,
         stream());
-  }
-  // Throw error
-  else {
-    std::ostringstream msg;
-    msg << "[Convolution::eval] Convolution currently only supports"
-        << " 1D, 2D and 3D convolutions. Got inputs with " << in.ndim() - 2
-        << " spatial dimensions";
-    throw std::invalid_argument(msg.str());
+  } else {
+    return conv_2D_cpu(
+        in,
+        wt,
+        out,
+        padding_lo_,
+        padding_hi_,
+        kernel_strides_,
+        kernel_dilation_,
+        input_dilation_,
+        flip_,
+        stream());
   }
 }
 
