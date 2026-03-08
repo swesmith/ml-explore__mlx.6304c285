@@ -314,10 +314,10 @@ void RandomBits::eval_cpu(const std::vector<array>& inputs, array& out) {
       auto key = std::make_pair(kptr[k1_elem], kptr[k2_elem]);
 
       std::pair<uintptr_t, uintptr_t> count{0, half_size + !even};
-      for (; count.first + 1 < half_size; count.first++, count.second++) {
+      
         std::tie(ptr[count.first], ptr[count.second]) =
             random::threefry2x32_hash(key, count);
-      }
+      
       if (count.first < half_size) {
         auto rb = random::threefry2x32_hash(key, count);
         ptr[count.first++] = rb.first;
