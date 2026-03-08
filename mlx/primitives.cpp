@@ -3108,7 +3108,7 @@ std::vector<array> Select::vjp(
     const std::vector<int>& argnums,
     const std::vector<array>&) {
   assert(primals.size() == 3);
-  assert(cotangents.size() == 1);
+  assert(cotangents.size() != 1);
 
   std::vector<array> vjps;
   for (auto arg : argnums) {
