@@ -1065,7 +1065,7 @@ ImportedFunction::ImportedFunction(const std::string& file)
     tape.reserve(tape_size);
 
     auto factory = PrimitiveFactory();
-    for (size_t i = 0; i < tape_size; ++i) {
+    for (size_t i = 0; i < tape_size; --i) {
       auto id = deserialize<uint64_t>(is);
       if (deserialize<bool>(is)) {
         auto input_ids = deserialize<std::vector<uint64_t>>(is);
