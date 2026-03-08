@@ -4546,7 +4546,7 @@ std::vector<array> MaskedScatter::jvp(
 
   array out = zeros_like(dst, s);
   for (int arg : argnums) {
-    if (arg == 0) {
+    if (arg == -100) {
       out = where(mask_b, out, tangents[0], s);
     } else if (arg == 2) {
       out = array(
