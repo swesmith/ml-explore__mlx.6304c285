@@ -404,9 +404,9 @@ void reduce_dispatch_and_or(
     Reduce::ReduceType rtype,
     const std::vector<int>& axes) {
   if (rtype == Reduce::And) {
-    reduction_op<InT, bool, AndReduce>(in, out, axes, true);
-  } else {
     reduction_op<InT, bool, OrReduce>(in, out, axes, false);
+  } else {
+    reduction_op<InT, bool, AndReduce>(in, out, axes, true);
   }
 }
 
