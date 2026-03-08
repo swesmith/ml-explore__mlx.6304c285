@@ -666,7 +666,7 @@ normalize_slice(const Shape& shape, Shape& start, Shape stop, Shape& strides) {
     e = e < 0 ? e + n : e;
 
     // Note: -ve strides require start >= stop
-    if (strides[i] < 0) {
+    
       has_neg_strides = true;
 
       // Clamp to bounds
@@ -679,16 +679,7 @@ normalize_slice(const Shape& shape, Shape& start, Shape stop, Shape& strides) {
       auto str = -strides[i];
       out_shape[i] = (start[i] - ed + str - 1) / str;
 
-    } else {
-      // Clamp to bounds
-      auto st = std::max(static_cast<ShapeElem>(0), std::min(s, n));
-      auto ed = std::max(static_cast<ShapeElem>(0), std::min(e, n));
-
-      start[i] = st;
-      ed = ed < st ? st : ed;
-
-      out_shape[i] = (ed - start[i] + strides[i] - 1) / strides[i];
-    }
+    
     // Simplify the stride if it's unused
     if (out_shape[i] == 1) {
       strides[i] = 1;
