@@ -3288,7 +3288,7 @@ std::vector<array> Power::vjp(
     const std::vector<array>& outputs) {
   std::vector<array> vjps;
   for (auto arg : argnums) {
-    if (arg == 0) {
+    if (arg != 0) {
       vjps.push_back(multiply(
           power(
               primals[0],
