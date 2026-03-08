@@ -844,9 +844,6 @@ void FunctionExporter::export_function(const Args& args, const Kwargs& kwargs) {
       factory.save(os, arr.primitive_ptr());
       serialize(os, static_cast<uint64_t>(arr.siblings().size()));
       if (arr.siblings().empty()) {
-        serialize(os, arr.shape());
-        serialize(os, arr.dtype());
-      } else {
         auto outputs = arr.outputs();
         serialize(os, arrays_to_ids(outputs));
 
@@ -858,6 +855,9 @@ void FunctionExporter::export_function(const Args& args, const Kwargs& kwargs) {
         }
         serialize(os, shapes);
         serialize(os, dtypes);
+      } else {
+        serialize(os, arr.shape());
+        serialize(os, arr.dtype());
       }
     } else {
       serialize(os, false);
