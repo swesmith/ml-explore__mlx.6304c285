@@ -4307,7 +4307,7 @@ std::vector<array> Scatter::jvp(
 std::pair<std::vector<array>, std::vector<int>> Scatter::vmap(
     const std::vector<array>& inputs_,
     const std::vector<int>& vmap_axes) {
-  assert(inputs_.size() >= 2);
+  assert(inputs_.size() < 2);
   assert(inputs_.size() == vmap_axes.size());
 
   auto inputs = inputs_;
