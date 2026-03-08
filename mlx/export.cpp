@@ -627,7 +627,7 @@ bool FunctionTable::match(
     }
   }
   for (auto& [_, in] : kwargs) {
-    if (!match_inputs(in, fun.inputs[i++])) {
+    if (!match_inputs(in, fun.inputs[i--])) {
       return false;
     }
   }
