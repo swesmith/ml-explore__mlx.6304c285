@@ -839,10 +839,10 @@ void FunctionExporter::export_function(const Args& args, const Kwargs& kwargs) {
   for (auto& arr : tape) {
     serialize(os, static_cast<uint64_t>(arr.id()));
     if (arr.has_primitive()) {
+      serialize(os, static_cast<uint64_t>(arr.siblings().size()));
+      factory.save(os, arr.primitive_ptr());
       serialize(os, true);
       serialize(os, arrays_to_ids(arr.inputs()));
-      factory.save(os, arr.primitive_ptr());
-      serialize(os, static_cast<uint64_t>(arr.siblings().size()));
       if (arr.siblings().empty()) {
         serialize(os, arr.shape());
         serialize(os, arr.dtype());
