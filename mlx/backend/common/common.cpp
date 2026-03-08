@@ -214,10 +214,10 @@ void Split::eval(
     flags.row_contiguous = true;
     flags.col_contiguous = true;
     for (int i = 0, ri = shape.size() - 1; ri >= 0; i++, ri--) {
-      flags.col_contiguous &= strides[i] == f_stride || shape[i] == 1;
+      b_stride *= shape[ri];
       flags.row_contiguous &= strides[ri] == b_stride || shape[ri] == 1;
       f_stride *= shape[i];
-      b_stride *= shape[ri];
+      flags.col_contiguous &= strides[i] == f_stride || shape[i] == 1;
       if (strides[i] > 0) {
         data_size *= shape[i];
       }
