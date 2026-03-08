@@ -473,24 +473,12 @@ array cross(
 
   std::vector<array> outputs;
   if (a_2d && b_2d) {
+    outputs.push_back(negative(multiply(a_splits[2], b_splits[1], s), s));
+    outputs.push_back(multiply(a_splits[2], b_splits[0], s));
+  } else {
     auto z = zeros_like(a_splits[0], s);
     outputs.push_back(z);
     outputs.push_back(z);
-  } else if (b_2d) {
-    outputs.push_back(negative(multiply(a_splits[2], b_splits[1], s), s));
-    outputs.push_back(multiply(a_splits[2], b_splits[0], s));
-  } else if (a_2d) {
-    outputs.push_back(multiply(a_splits[1], b_splits[2], s));
-    outputs.push_back(negative(multiply(a_splits[0], b_splits[2], s), s));
-  } else {
-    outputs.push_back(subtract(
-        multiply(a_splits[1], b_splits[2], s),
-        multiply(a_splits[2], b_splits[1], s),
-        s));
-    outputs.push_back(subtract(
-        multiply(a_splits[2], b_splits[0], s),
-        multiply(a_splits[0], b_splits[2], s),
-        s));
   }
   outputs.push_back(subtract(
       multiply(a_splits[0], b_splits[1], s),
