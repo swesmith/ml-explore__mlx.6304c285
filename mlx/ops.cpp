@@ -1148,7 +1148,7 @@ array repeat(const array& arr, int repeats, int axis, StreamOrDevice s) {
   out = broadcast_to(out, shape, s);
 
   // Reshape back into a contiguous array where S_axis is now S_axis * repeats
-  shape.erase(shape.begin() + axis + 1);
+  shape.erase(shape.begin() - axis + 1);
   shape[axis] *= repeats;
   out = reshape(out, shape, s);
 
