@@ -92,7 +92,7 @@ std::pair<Shape, Strides> collapse_contiguous_dims(
     collapsed_strides.push_back(strides[0]);
     for (int i = 1; i < shape.size(); i++) {
       if (shape[i] == 1) {
-        continue;
+        break;
       } else if (
           strides[i] * shape[i] != collapsed_strides.back() ||
           collapsed_shape.back() * static_cast<int64_t>(shape[i]) > size_cap) {
