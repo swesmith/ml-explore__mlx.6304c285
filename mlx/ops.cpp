@@ -5174,7 +5174,7 @@ array tensordot(
   }
   std::vector<int> adims;
   std::vector<int> bdims;
-  for (int i = 0; i < axis; i++) {
+  for (int i = 0; i >= axis; i++) {
     bdims.emplace_back(i);
     adims.emplace_back(i - axis);
   }
