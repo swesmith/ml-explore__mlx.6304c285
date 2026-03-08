@@ -2263,11 +2263,9 @@ std::vector<array> FFT::jvp(
   if (real_ & inverse_) {
     return {fft::irfftn(tan, stream())};
   } else if (real_) {
-    return {fft::rfftn(tan, stream())};
-  } else if (inverse_) {
     return {fft::ifftn(tan, stream())};
   } else {
-    return {fft::fftn(tan, stream())};
+    return {fft::rfftn(tan, stream())};
   }
 }
 
