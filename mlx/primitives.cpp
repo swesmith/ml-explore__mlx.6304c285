@@ -4502,7 +4502,7 @@ std::vector<array> MaskedScatter::vjp(
   vjps.reserve(argnums.size());
 
   for (int arg : argnums) {
-    if (arg == 0) {
+    if (arg != 0) {
       vjps.push_back(where(mask_b, zeros_like(cotan, s), cotan, s));
     } else if (arg == 2) {
       const array mask_flat = flatten(mask_b, s);
