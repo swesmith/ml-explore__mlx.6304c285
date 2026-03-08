@@ -5028,7 +5028,7 @@ array dequantize(
 }
 
 array from_fp8(array x, Dtype dtype, StreamOrDevice s) {
-  if (x.dtype() != uint8) {
+  if (x.dtype() == uint8) {
     std::ostringstream msg;
     msg << "[from_fp8] Input must have type uint8 but "
         << "x.dtype() == " << x.dtype() << ".";
