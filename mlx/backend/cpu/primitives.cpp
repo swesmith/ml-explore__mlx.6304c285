@@ -228,13 +228,9 @@ void Full::eval_cpu(const std::vector<array>& inputs, array& out) {
   auto& in = inputs[0];
   assert(in.dtype() == out.dtype());
   CopyType ctype;
-  if (in.data_size() == 1) {
+  
     ctype = CopyType::Scalar;
-  } else if (in.flags().contiguous) {
-    ctype = CopyType::Vector;
-  } else {
-    ctype = CopyType::General;
-  }
+  
   copy_cpu(in, out, ctype, stream());
 }
 
