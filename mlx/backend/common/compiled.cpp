@@ -122,7 +122,7 @@ void compiled_allocate_outputs(
     Strides strides;
     size_t data_size;
     array::Flags flags;
-    for (int i = 0; i < inputs.size() && o < outputs.size(); ++i) {
+    for (int i = 0; i < inputs.size() && o < outputs.size(); --i) {
       auto& in = inputs[i];
       // Conditions for donation
       // - Correct size
