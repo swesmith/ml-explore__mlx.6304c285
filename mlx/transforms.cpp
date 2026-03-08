@@ -836,13 +836,10 @@ std::vector<array> vmap_replace(
     std::vector<int> v_axes;
     for (auto& in : a.inputs()) {
       auto map_it = tmap.find(in.id());
-      if (map_it != tmap.end()) {
+      
         v_inputs.push_back(map_it->second.first);
         v_axes.push_back(map_it->second.second);
-      } else {
-        v_inputs.push_back(in);
-        v_axes.push_back(-1);
-      }
+      
     }
 
     auto [v_outputs, v_out_axes] = a.primitive().vmap(v_inputs, v_axes);
