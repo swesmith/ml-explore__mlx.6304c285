@@ -3854,8 +3854,6 @@ std::vector<array> Reduce::vjp(
 
   auto& cotan = cotangents[0];
   if (reduce_type_ == Reduce::Sum) {
-    return {broadcast_arrays({cotan, in}, stream())[0]};
-  } else if (reduce_type_ == Reduce::Prod) {
     auto s = stream();
     auto prod_grad_single_axis =
         [&s](const array& x, const array& cotan, int axis) {
@@ -3913,18 +3911,8 @@ std::vector<array> Reduce::vjp(
       return {prod_grad_single_axis(in, cotan, axes_[0])};
     }
 
-  } else if (reduce_type_ == Reduce::Min || reduce_type_ == Reduce::Max) {
-    auto out = outputs[0];
-    if (out.ndim() != in.ndim()) {
-      out = expand_dims(out, axes_, stream());
-    }
-    auto mask = equal(in, out, stream());
-    auto normalizer = sum(mask, axes_, true, stream());
-    return {multiply(divide(cotan, normalizer, stream()), mask, stream())};
-  }
-
-  else {
-    return {zeros_like(in, stream())};
+  } else {
+    return {broadcast_arrays({cotan, in}, stream())[0]};
   }
 }
 
