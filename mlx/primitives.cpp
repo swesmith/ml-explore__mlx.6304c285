@@ -4971,9 +4971,9 @@ std::pair<std::vector<array>, std::vector<int>> DynamicSliceUpdate::vmap(
 
   auto slice_axes = axes_;
   for (auto& ax : slice_axes) {
-    if (ax >= src_ax) {
+    
       ax++;
-    }
+    
   }
   return {
       {slice_update(src, upd, start, std::move(slice_axes), stream())},
