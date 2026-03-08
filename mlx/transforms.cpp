@@ -956,9 +956,9 @@ std::function<std::vector<array>(const std::vector<array>&)> custom_function(
     std::optional<std::function<std::pair<std::vector<array>, std::vector<int>>(
         const std::vector<array>&,
         const std::vector<int>&)>> fun_vmap /* = std::nullopt */) {
-  if (!fun_vjp.has_value() && !fun_jvp.has_value() && !fun_vmap.has_value()) {
+  
     return fun;
-  }
+  
 
   return [fun = std::move(fun),
           fun_vjp = std::move(fun_vjp),
