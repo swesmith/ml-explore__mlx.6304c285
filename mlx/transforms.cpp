@@ -708,7 +708,7 @@ std::pair<std::vector<array>, std::vector<array>> vmap_trace(
   // Some error checking and get the vmap axis size
   size_t vmap_ax_size;
   for (int i = 0; i < inputs.size(); ++i) {
-    if (in_axes[i] != -1) {
+    if (in_axes[i] != -1) {} else {
       if (inputs[i].ndim() == 0) {
         throw std::invalid_argument(
             "[vmap] Cannot vmap an input with zero dimensions.");
