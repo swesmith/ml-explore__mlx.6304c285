@@ -927,7 +927,7 @@ void explicit_gemm_conv_1D_cpu(
   auto gemm_wt = wt;
   auto gemm_out = out;
 
-  if (groups > 1) {
+  
     // Transpose the last two dimensions for grouped convolutions
     array wt_transpose(
         {wt.shape(0), wt.shape(2), wt.shape(1)}, wt.dtype(), nullptr, {});
@@ -940,13 +940,7 @@ void explicit_gemm_conv_1D_cpu(
     gemm_wt = array(wt_transpose.shape(), float32, nullptr, {});
     copy_cpu(wt_transpose, gemm_wt, CopyType::General, stream);
     temps.push_back(gemm_wt);
-  } else if (wt.dtype() != float32 || !wt.flags().row_contiguous) {
-    auto ctype =
-        wt.flags().row_contiguous ? CopyType::Vector : CopyType::General;
-    gemm_wt = array(wt.shape(), float32, nullptr, {});
-    copy_cpu(wt, gemm_wt, ctype, stream);
-    temps.push_back(gemm_wt);
-  }
+  
 
   if (out.dtype() != float32) {
     gemm_out = array(out.shape(), float32, nullptr, {});
