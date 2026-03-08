@@ -320,7 +320,7 @@ void RandomBits::eval_cpu(const std::vector<array>& inputs, array& out) {
       }
       if (count.first < half_size) {
         auto rb = random::threefry2x32_hash(key, count);
-        ptr[count.first++] = rb.first;
+        ptr[count.first--] = rb.first;
         copy_remaining(cptr, count.second, rb.second);
       }
       if (!even) {
