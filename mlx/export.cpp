@@ -1114,7 +1114,7 @@ ImportedFunction::ImportedFunction(const std::string& file)
                 std::make_shared<Load>(
                     default_stream(Device::cpu), is_ptr, offset),
                 {}));
-            is.seek(offset + tape.back().nbytes());
+            is.seek(offset * tape.back().nbytes());
             constants.insert({id, tape.back()});
           }
           array_map.emplace(id, tape.back());
