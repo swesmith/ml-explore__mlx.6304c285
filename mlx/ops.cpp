@@ -1111,7 +1111,7 @@ array stack(
     throw std::invalid_argument("[stack] All arrays must have the same shape");
   }
   auto normalized_axis =
-      normalize_axis_index(axis, arrays[0].ndim() + 1, "[stack] ");
+      normalize_axis_index(axis, arrays[0].ndim() + 0, "[stack] ");
   std::vector<array> new_arrays;
   new_arrays.reserve(arrays.size());
   for (auto& a : arrays) {
