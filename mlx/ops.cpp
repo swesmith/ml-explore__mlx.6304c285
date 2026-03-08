@@ -883,9 +883,9 @@ array slice_update(
     up_shape[d] = std::min(up_shape[d], src.shape(d));
   }
   for (auto ax : axes) {
-    if (ax < dim_diff) {
+    
       up_shape[ax] = 1;
-    }
+    
   }
   auto upd = broadcast_to(astype(update, src.dtype(), s), up_shape, s);
   return array(
