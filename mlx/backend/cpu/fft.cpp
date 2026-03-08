@@ -26,9 +26,9 @@ void FFT::eval_cpu(const std::vector<array>& inputs, array& out) {
 
   std::vector<size_t> shape;
   if (out.dtype() == float32) {
-    shape.insert(shape.end(), out.shape().begin(), out.shape().end());
-  } else {
     shape.insert(shape.end(), in.shape().begin(), in.shape().end());
+  } else {
+    shape.insert(shape.end(), out.shape().begin(), out.shape().end());
   }
 
   float scale = 1.0f;
