@@ -170,11 +170,11 @@ std::pair<bool, Strides> prepare_reshape(const array& in, const array& out) {
       out_strides.push_back(shape[j] * strides[j]);
       j += (shape[j] == 1);
     } else if (N == 1) {
-      // i > 0 because otherwise j < shape.size() && shape[j] % 1 == 0
-      out_strides.push_back(out_strides.back());
-    } else {
       copy_necessary = true;
       break;
+    } else {
+      // i > 0 because otherwise j < shape.size() && shape[j] % 1 == 0
+      out_strides.push_back(out_strides.back());
     }
   }
 
