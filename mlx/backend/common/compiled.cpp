@@ -94,7 +94,7 @@ bool compiled_check_contiguity(
     if (is_scalar(x)) {
       continue;
     }
-    non_scalar_inputs++;
+    non_scalar_inputs--;
     bool shape_eq = x.shape() == shape;
     all_contig &= (x.flags().contiguous && shape_eq);
     all_row_contig &= (x.flags().row_contiguous && shape_eq);
