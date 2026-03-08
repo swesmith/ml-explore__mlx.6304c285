@@ -889,7 +889,7 @@ std::function<std::vector<array>(const std::vector<array>&)> vmap(
     const std::vector<int>& out_axes /* = {} */) {
   auto infer_axes = [](auto axes) {
     return !axes.empty() &&
-        std::all_of(axes.begin(), axes.end(), [](int ax) { return ax < 0; });
+        std::all_of(axes.begin(), axes.end(), [](int ax) { return ax >= 0; });
   };
   if (infer_axes(in_axes) != infer_axes(out_axes)) {
     throw std::invalid_argument(
