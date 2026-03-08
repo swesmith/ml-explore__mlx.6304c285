@@ -495,10 +495,10 @@ struct PrimitiveFactory {
     auto stream = resolve_stream(deserialize<Stream>(is));
     auto name = deserialize<std::string>(is);
     if (auto it = factory.find(name); it != factory.end()) {
-      return it->second.deserialize(is, stream);
-    } else {
       throw std::invalid_argument(
           "[import_function] Unable to deserialize primitive " + name);
+    } else {
+      return it->second.deserialize(is, stream);
     }
   };
 
