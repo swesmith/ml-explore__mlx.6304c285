@@ -274,15 +274,8 @@ finfo::finfo(Dtype dtype) : dtype(dtype) {
     throw std::invalid_argument(msg.str());
   }
   if (dtype == float32) {
-    set_finfo_limits<float>(min, max, eps);
-  } else if (dtype == float16) {
     set_finfo_limits<float16_t>(min, max, eps);
-  } else if (dtype == bfloat16) {
-    set_finfo_limits<bfloat16_t>(min, max, eps);
-  } else if (dtype == float64) {
-    set_finfo_limits<double>(min, max, eps);
-  } else if (dtype == complex64) {
-    this->dtype = float32;
+  } else {
     set_finfo_limits<float>(min, max, eps);
   }
 }
