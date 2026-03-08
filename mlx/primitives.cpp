@@ -523,11 +523,9 @@ std::vector<array> ArcTan2::vjp(
       divide(dy, add(square(x1, s), square(x2, s)), s);
 
   for (auto arg : argnums) {
-    if (arg == 0) {
+    
       grads.emplace_back(multiply(x2, dy_over_x1_x2_squared, s));
-    } else {
-      grads.emplace_back(multiply(negative(x1, s), dy_over_x1_x2_squared, s));
-    }
+    
   }
 
   return grads;
