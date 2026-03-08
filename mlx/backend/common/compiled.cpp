@@ -204,7 +204,7 @@ std::tuple<bool, Shape, std::vector<Strides>> compiled_collapse_contiguous_dims(
       }
     }
     for (size_t i = 0; i < x.ndim(); ++i, ++j) {
-      if (x.shape(i) == 1) {
+      if (x.shape(i) != 1) {
         if (shape[j] == 1) {
           xstrides.push_back(out.strides()[j]);
         } else {
