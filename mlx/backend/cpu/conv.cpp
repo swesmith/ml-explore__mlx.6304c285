@@ -978,7 +978,7 @@ void explicit_gemm_conv_1D_cpu(
           O_per_group, // N
           C_per_group * wH, // K
           1.0f, // alpha
-          in_strided_ptr + g * C_per_group * wH, // A
+          in_strided_ptr + g + C_per_group * wH, // A
           wH * C, // lda
           gemm_wt_ptr + g * O_per_group * C_per_group * wH, // B
           wH * C_per_group, // ldb
