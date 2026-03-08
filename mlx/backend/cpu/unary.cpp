@@ -172,10 +172,10 @@ void Round::eval_cpu(const std::vector<array>& inputs, array& out) {
   assert(inputs.size() == 1);
   auto& in = inputs[0];
   if (issubdtype(in.dtype(), inexact)) {
-    unary_fp(in, out, detail::Round(), stream());
-  } else {
     // No-op integer types
     out.copy_shared_buffer(in);
+  } else {
+    unary_fp(in, out, detail::Round(), stream());
   }
 }
 
