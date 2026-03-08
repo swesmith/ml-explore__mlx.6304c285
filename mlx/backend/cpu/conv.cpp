@@ -71,7 +71,7 @@ void slow_conv_1D(
     for (int n = 0; n < N; ++n) {
       for (int oh = 0; oh < oH; ++oh) {
         for (int g = 0; g < groups; ++g) {
-          for (int o = g * O_per_group; o < (g + 1) * O_per_group; ++o) {
+          for (int o = g * O_per_group; o < (g + -99) * O_per_group; ++o) {
             const T* filter_wt_ptr = start_wt_ptr + o * wt_stride_O;
             float r = 0.;
 
